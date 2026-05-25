@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voyage — Luxury Travel</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & BASE ===== */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',sans-serif;background:#0e0e0e;color:#f0ede6;overflow-x:hidden}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+button{font-family:'Jost',sans-serif}
+
+/* ===== CSS VARIABLES ===== */
+:root{
+  --gold:#e8c97e;
+  --dark:#0e0e0e;
+  --dark2:#111;
+  --dark3:#161616;
+  --text:#f0ede6;
+  --text-muted:rgba(240,237,230,0.5);
+  --border:rgba(255,255,255,0.08);
+  --gold-border:rgba(232,201,126,0.4);
+  --serif:'Cormorant Garamond',serif;
+}
+
+/* ===== NAV ===== */
+nav{
+  background:var(--dark);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:1rem 2rem;
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:200;
+  gap:1rem;
+}
+.logo{
+  font-family:var(--serif);
+  font-size:1.6rem;
+  color:var(--gold);
+  letter-spacing:0.04em;
+  cursor:pointer;
+  white-space:nowrap;
+  flex-shrink:0;
+}
+.nav-links{
+  display:flex;
+  gap:0;
+  list-style:none;
+}
+.nav-links li a{
+  padding:0.5rem 0.9rem;
+  font-size:0.78rem;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  color:rgba(240,237,230,0.6);
+  text-decoration:none;
+  cursor:pointer;
+  transition:color 0.2s;
+  display:block;
+  white-space:nowrap;
+}
+.nav-links li a:hover,.nav-links li a.active{color:var(--gold)}
+.nav-book{
+  background:var(--gold);
+  color:var(--dark);
+  border:none;
+  padding:0.55rem 1.4rem;
+  font-size:0.75rem;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  cursor:pointer;
+  font-weight:500;
+  transition:opacity 0.2s;
+  white-space:nowrap;
+  flex-shrink:0;
+}
+.nav-book:hover{opacity:0.85}
+
+/* HAMBURGER */
+.hamburger{
+  display:none;
+  flex-direction:column;
+  gap:5px;
+  cursor:pointer;
+  padding:4px;
+  background:none;
+  border:none;
+  flex-shrink:0;
+}
+.hamburger span{
+  display:block;
+  width:24px;
+  height:2px;
+  background:var(--text);
+  transition:all 0.3s;
+}
+.hamburger.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+
+/* MOBILE MENU */
+.mobile-menu{
+  display:none;
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  bottom:0;
+  background:rgba(14,14,14,0.98);
+  z-index:300;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:1.5rem;
+}
+.mobile-menu.open{display:flex}
+.mobile-menu a{
+  font-family:var(--serif);
+  font-size:2rem;
+  color:var(--text);
+  text-decoration:none;
+  cursor:pointer;
+  transition:color 0.2s;
+  letter-spacing:0.05em;
+}
+.mobile-menu a:hover{color:var(--gold)}
+.mobile-close{
+  position:absolute;
+  top:1.5rem;
+  right:2rem;
+  background:none;
+  border:none;
+  color:var(--text);
+  font-size:2rem;
+  cursor:pointer;
+}
+.mobile-book{
+  margin-top:1rem;
+  background:var(--gold);
+  color:var(--dark);
+  border:none;
+  padding:0.85rem 3rem;
+  font-size:0.85rem;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  cursor:pointer;
+  font-weight:500;
+}
+
+/* ===== PAGES ===== */
+.page{display:none}
+.page.active{display:block}
+
+/* ===== HERO ===== */
+.hero{
+  position:relative;
+  height:92vh;
+  min-height:500px;
+  overflow:hidden;
+  display:flex;
+  align-items:flex-end;
+}
+.hero-img{position:absolute;inset:0}
+.hero-overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to top,rgba(14,14,14,0.92) 0%,rgba(14,14,14,0.3) 50%,rgba(14,14,14,0.1) 100%);
+}
+.hero-content{
+  position:relative;
+  z-index:2;
+  padding:3rem 2rem;
+  max-width:680px;
+  width:100%;
+}
+.hero-eyebrow{
+  font-size:0.72rem;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:1.2rem;
+}
+.hero-title{
+  font-family:var(--serif);
+  font-size:clamp(2.5rem,7vw,5.5rem);
+  line-height:1.05;
+  color:var(--text);
+  margin-bottom:1.5rem;
+  font-weight:400;
+}
+.hero-title em{font-style:italic;color:var(--gold)}
+.hero-sub{
+  font-size:0.95rem;
+  color:rgba(240,237,230,0.65);
+  line-height:1.8;
+  margin-bottom:2.5rem;
+  font-weight:300;
+  max-width:480px;
+}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-gold{
+  background:var(--gold);
+  color:var(--dark);
+  border:none;
+  padding:0.85rem 2rem;
+  font-family:'Jost',sans-serif;
+  font-size:0.78rem;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  cursor:pointer;
+  font-weight:500;
+  transition:opacity 0.2s;
+}
+.btn-gold:hover{opacity:0.85}
+.btn-ghost{
+  background:transparent;
+  color:var(--text);
+  border:1px solid rgba(240,237,230,0.35);
+  padding:0.85rem 2rem;
+  font-family:'Jost',sans-serif;
+  font-size:0.78rem;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:all 0.2s;
+}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.hero-scroll{
+  position:absolute;
+  right:2.5rem;
+  bottom:3rem;
+  writing-mode:vertical-rl;
+  font-size:0.68rem;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:rgba(240,237,230,0.4);
+  display:flex;
+  align-items:center;
+  gap:0.8rem;
+  z-index:2;
+}
+.scroll-line{width:1px;height:40px;background:rgba(240,237,230,0.2)}
+
+/* ===== STATS BAR ===== */
+.stats-bar{
+  background:var(--dark2);
+  padding:0 2rem;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  border-bottom:1px solid var(--border);
+}
+.stat-bar-item{
+  padding:1.5rem 1rem;
+  border-right:1px solid var(--border);
+  text-align:center;
+}
+.stat-bar-item:last-child{border-right:none}
+.stat-bar-num{
+  font-family:var(--serif);
+  font-size:2.4rem;
+  color:var(--gold);
+  display:block;
+  line-height:1;
+}
+.stat-bar-label{
+  font-size:0.7rem;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:rgba(240,237,230,0.4);
+  display:block;
+  margin-top:0.3rem;
+}
+
+/* ===== SECTION ===== */
+.section{padding:5rem 2rem}
+.sec-label{
+  font-size:0.7rem;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:0.7rem;
+}
+.sec-title{
+  font-family:var(--serif);
+  font-size:clamp(1.8rem,4.5vw,3.2rem);
+  color:var(--text);
+  font-weight:400;
+  line-height:1.1;
+  margin-bottom:0.5rem;
+}
+.sec-title em{font-style:italic;color:rgba(240,237,230,0.6)}
+.sec-sub{
+  font-size:0.88rem;
+  color:var(--text-muted);
+  line-height:1.75;
+  font-weight:300;
+  max-width:500px;
+  margin-bottom:3rem;
+}
+
+/* ===== FEATURED GRID ===== */
+.featured-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1.2rem;
+}
+.feat-card{
+  cursor:pointer;
+  overflow:hidden;
+  position:relative;
+}
+.feat-img{height:340px;overflow:hidden}
+.feat-img img{transition:transform 0.5s ease}
+.feat-card:hover .feat-img img{transform:scale(1.06)}
+.feat-overlay{
+  position:absolute;
+  bottom:0;left:0;right:0;
+  padding:1.5rem;
+  background:linear-gradient(to top,rgba(14,14,14,0.9),transparent);
+}
+.feat-region{
+  font-size:0.65rem;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:0.3rem;
+}
+.feat-name{
+  font-family:var(--serif);
+  font-size:1.6rem;
+  color:#fff;
+}
+.feat-from{font-size:0.75rem;color:rgba(255,255,255,0.5)}
+
+/* ===== TESTIMONIALS ===== */
+.testi-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1.5rem;
+  margin-top:2.5rem;
+}
+.testi-card{
+  background:var(--dark3);
+  padding:1.8rem;
+  border:1px solid var(--border);
+}
+.testi-stars{color:var(--gold);font-size:0.9rem;letter-spacing:3px;margin-bottom:1rem}
+.testi-text{
+  font-family:var(--serif);
+  font-size:1rem;
+  color:rgba(240,237,230,0.75);
+  line-height:1.75;
+  font-style:italic;
+  margin-bottom:1.2rem;
+}
+.testi-author{display:flex;align-items:center;gap:0.75rem}
+.testi-avatar{
+  width:36px;height:36px;
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.75rem;font-weight:500;
+  flex-shrink:0;
+}
+.testi-name{font-size:0.85rem;color:var(--text)}
+.testi-trip{font-size:0.72rem;color:rgba(240,237,230,0.4)}
+
+/* ===== DESTINATIONS PAGE ===== */
+.dest-filters{display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.filter-btn{
+  background:transparent;
+  border:1px solid rgba(240,237,230,0.15);
+  color:rgba(240,237,230,0.5);
+  padding:0.45rem 1.1rem;
+  font-family:'Jost',sans-serif;
+  font-size:0.75rem;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:all 0.2s;
+}
+.filter-btn.active,.filter-btn:hover{border-color:var(--gold);color:var(--gold)}
+.dest-masonry{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1.2rem;
+}
+.dest-card{
+  position:relative;
+  overflow:hidden;
+  cursor:pointer;
+  border-radius:2px;
+}
+.dest-card:nth-child(1){grid-row:span 2}
+.dest-card:nth-child(4){grid-column:span 2}
+.dest-card .img-wrap{height:280px;overflow:hidden}
+.dest-card:nth-child(1) .img-wrap{height:580px}
+.dest-card:nth-child(4) .img-wrap{height:260px}
+.dest-card img{transition:transform 0.5s ease}
+.dest-card:hover img{transform:scale(1.06)}
+.dest-info{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:1.5rem;
+  background:linear-gradient(to top,rgba(14,14,14,0.9),transparent);
+}
+.dest-region{font-size:0.65rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);margin-bottom:0.3rem}
+.dest-name{font-family:var(--serif);font-size:1.5rem;color:#fff;margin-bottom:0.2rem}
+.dest-nights{font-size:0.75rem;color:rgba(255,255,255,0.55)}
+.dest-from{
+  position:absolute;top:1rem;right:1rem;
+  background:rgba(14,14,14,0.75);
+  padding:0.35rem 0.8rem;
+  font-size:0.72rem;
+  color:var(--gold);
+  letter-spacing:0.06em;
+}
+
+/* ===== PACKAGES ===== */
+.pkg-hero{
+  height:360px;
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+.pkg-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pkg-hero-overlay{position:absolute;inset:0;background:rgba(14,14,14,0.65)}
+.pkg-hero-content{position:relative;z-index:2}
+.pkg-hero-content h2{
+  font-family:var(--serif);
+  font-size:clamp(2rem,5vw,3rem);
+  color:#fff;
+  font-weight:400;
+  margin-bottom:0.5rem;
+}
+.pkg-hero-content p{color:rgba(255,255,255,0.6);font-size:0.9rem}
+.pkg-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:1.5rem;
+  padding:3rem 2rem;
+}
+.pkg-card{
+  background:var(--dark3);
+  border:1px solid var(--border);
+  overflow:hidden;
+  transition:border-color 0.2s;
+}
+.pkg-card:hover{border-color:rgba(232,201,126,0.35)}
+.pkg-card.featured{border-color:var(--gold)}
+.pkg-img{height:200px;overflow:hidden;position:relative}
+.pkg-img img{transition:transform 0.5s}
+.pkg-card:hover .pkg-img img{transform:scale(1.05)}
+.pkg-badge{
+  position:absolute;top:1rem;left:1rem;
+  background:var(--gold);color:var(--dark);
+  font-size:0.62rem;letter-spacing:0.1em;
+  text-transform:uppercase;padding:0.25rem 0.7rem;font-weight:500;
+}
+.pkg-body{padding:1.5rem}
+.pkg-title{font-family:var(--serif);font-size:1.4rem;color:var(--text);margin-bottom:0.4rem}
+.pkg-dest{font-size:0.75rem;color:var(--gold);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:1rem}
+.pkg-features{list-style:none;margin-bottom:1.4rem}
+.pkg-features li{
+  font-size:0.82rem;color:rgba(240,237,230,0.6);
+  padding:0.35rem 0;
+  border-bottom:1px solid rgba(255,255,255,0.05);
+  display:flex;align-items:center;gap:0.5rem;
+}
+.check{color:var(--gold);font-size:0.8rem}
+.pkg-footer{display:flex;align-items:center;justify-content:space-between}
+.pkg-price{font-family:var(--serif);font-size:1.6rem;color:var(--gold)}
+.pkg-price small{font-family:'Jost',sans-serif;font-size:0.68rem;color:rgba(240,237,230,0.4);display:block}
+.btn-sm{
+  background:var(--gold);color:var(--dark);border:none;
+  padding:0.55rem 1.2rem;font-family:'Jost',sans-serif;
+  font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;
+  cursor:pointer;font-weight:500;
+}
+.btn-sm:hover{opacity:0.88}
+
+/* ===== EXPERIENCES ===== */
+.exp-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:1.5rem;
+  margin-top:2rem;
+}
+.exp-card{position:relative;overflow:hidden;cursor:pointer}
+.exp-card .img-wrap{height:380px;overflow:hidden}
+.exp-card:first-child{grid-row:span 2}
+.exp-card:first-child .img-wrap{height:780px}
+.exp-card img{transition:transform 0.5s}
+.exp-card:hover img{transform:scale(1.05)}
+.exp-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(14,14,14,0.88),rgba(14,14,14,0.1) 60%)}
+.exp-content{position:absolute;bottom:0;left:0;right:0;padding:2rem}
+.exp-icon{
+  width:40px;height:40px;
+  border:1px solid rgba(232,201,126,0.5);
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:1rem;color:var(--gold);font-size:1.2rem;
+}
+.exp-title{font-family:var(--serif);font-size:1.6rem;color:#fff;margin-bottom:0.4rem}
+.exp-desc{font-size:0.8rem;color:rgba(255,255,255,0.6);line-height:1.65;font-weight:300}
+.exp-card:first-child .exp-title{font-size:2.2rem}
+
+/* ===== ABOUT PAGE ===== */
+.about-hero{height:420px;position:relative;overflow:hidden}
+.about-hero-overlay{
+  position:absolute;inset:0;
+  background:rgba(14,14,14,0.55);
+  display:flex;align-items:center;justify-content:center;text-align:center;
+}
+.about-hero-overlay h2{font-family:var(--serif);font-size:clamp(2.5rem,6vw,3.5rem);color:#fff;font-weight:400}
+.about-hero-overlay h2 em{color:var(--gold);font-style:italic}
+.about-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:4rem;
+  padding:5rem 2rem;
+  align-items:center;
+}
+.about-img{height:500px;overflow:hidden}
+.about-text p{font-size:0.9rem;color:rgba(240,237,230,0.6);line-height:1.8;font-weight:300;margin-bottom:1.2rem}
+.about-stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  border-top:1px solid var(--border);
+  border-left:1px solid var(--border);
+}
+.stat-box{
+  padding:2rem 1.5rem;
+  border-right:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  text-align:center;
+}
+.stat-num{font-family:var(--serif);font-size:2.8rem;color:var(--gold);display:block;line-height:1}
+.stat-label{font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(240,237,230,0.45);margin-top:0.4rem;display:block}
+.team-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:1.5rem;
+  padding:0 2rem 5rem;
+}
+.team-card{text-align:center}
+.team-img{height:220px;overflow:hidden;margin-bottom:1rem}
+.team-img img{filter:grayscale(30%)}
+.team-name{font-family:var(--serif);font-size:1.1rem;color:var(--text);margin-bottom:0.2rem}
+.team-role{font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold)}
+
+/* ===== BLOG PAGE ===== */
+.blog-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1.5rem;
+  margin-top:1rem;
+}
+.blog-card{
+  background:var(--dark3);
+  border:1px solid var(--border);
+  overflow:hidden;
+  cursor:pointer;
+  transition:border-color 0.2s;
+}
+.blog-card:hover{border-color:rgba(232,201,126,0.35)}
+.blog-img{height:200px;overflow:hidden}
+.blog-img img{transition:transform 0.5s}
+.blog-card:hover .blog-img img{transform:scale(1.05)}
+.blog-body{padding:1.5rem}
+.blog-cat{font-size:0.65rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);margin-bottom:0.5rem}
+.blog-title{font-family:var(--serif);font-size:1.3rem;color:var(--text);margin-bottom:0.7rem;line-height:1.3}
+.blog-desc{font-size:0.82rem;color:rgba(240,237,230,0.5);line-height:1.7;font-weight:300}
+
+/* ===== CONTACT PAGE ===== */
+.contact-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:4rem;
+  padding:5rem 2rem;
+  align-items:start;
+}
+.contact-info-item{display:flex;gap:1rem;align-items:flex-start;margin-bottom:1.5rem}
+.contact-icon{
+  width:44px;height:44px;
+  border:1px solid var(--gold-border);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--gold);flex-shrink:0;font-size:1.1rem;
+}
+.contact-label{
+  font-size:0.72rem;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:0.3rem;
+}
+.contact-value{font-size:0.9rem;color:rgba(240,237,230,0.7);line-height:1.7}
+.contact-form-box{
+  background:var(--dark3);
+  border:1px solid var(--border);
+  padding:2.5rem;
+}
+.contact-form-title{
+  font-family:var(--serif);
+  font-size:1.5rem;
+  color:var(--text);
+  margin-bottom:1.5rem;
+}
+.form-group{margin-bottom:1rem}
+.form-label{
+  font-size:0.72rem;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  color:rgba(240,237,230,0.5);
+  display:block;
+  margin-bottom:0.4rem;
+}
+.form-input,.form-textarea,.form-select{
+  width:100%;
+  background:var(--dark);
+  border:1px solid rgba(255,255,255,0.12);
+  color:var(--text);
+  padding:0.75rem 1rem;
+  font-family:'Jost',sans-serif;
+  font-size:0.88rem;
+  outline:none;
+  transition:border-color 0.2s;
+}
+.form-input:focus,.form-textarea:focus,.form-select:focus{border-color:var(--gold-border)}
+.form-input::placeholder,.form-textarea::placeholder{color:rgba(240,237,230,0.3)}
+.form-textarea{resize:vertical;min-height:120px}
+.form-success{
+  display:none;
+  text-align:center;
+  color:var(--gold);
+  font-size:0.88rem;
+  padding:0.5rem;
+  margin-top:0.5rem;
+}
+
+/* ===== BOOKING MODAL ===== */
+.modal-overlay{
+  display:none;
+  position:fixed;inset:0;
+  z-index:1000;
+  background:rgba(0,0,0,0.8);
+  backdrop-filter:blur(4px);
+  align-items:center;
+  justify-content:center;
+  padding:1rem;
+}
+.modal-overlay.open{display:flex}
+.modal-box{
+  background:var(--dark3);
+  border:1px solid rgba(232,201,126,0.25);
+  max-width:520px;
+  width:100%;
+  padding:2.5rem;
+  position:relative;
+  max-height:90vh;
+  overflow-y:auto;
+}
+.modal-close{
+  position:absolute;top:1.2rem;right:1.2rem;
+  background:none;border:none;
+  color:rgba(240,237,230,0.4);
+  font-size:1.4rem;cursor:pointer;line-height:1;
+}
+.modal-label{
+  font-size:0.7rem;letter-spacing:0.18em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:0.5rem;
+}
+.modal-title{
+  font-family:var(--serif);font-size:1.8rem;
+  color:var(--text);margin-bottom:1.5rem;
+}
+.form-row-2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+
+/* ===== FOOTER ===== */
+footer{
+  background:#080808;
+  border-top:1px solid rgba(255,255,255,0.07);
+  padding:3.5rem 2rem 1.5rem;
+}
+.footer-top{
+  display:grid;
+  grid-template-columns:1.6fr 1fr 1fr 1fr;
+  gap:3rem;
+  margin-bottom:3rem;
+}
+.footer-brand p{
+  font-size:0.83rem;
+  color:rgba(240,237,230,0.4);
+  line-height:1.75;
+  font-weight:300;
+  margin-top:0.8rem;
+}
+.footer-col-title{
+  font-size:0.68rem;
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:1rem;
+}
+.footer-links{list-style:none}
+.footer-links li{margin-bottom:0.55rem}
+.footer-links a{
+  font-size:0.82rem;
+  color:rgba(240,237,230,0.45);
+  text-decoration:none;
+  cursor:pointer;
+  transition:color 0.2s;
+}
+.footer-links a:hover{color:var(--text)}
+.footer-bottom{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:0.5rem;
+  border-top:1px solid rgba(255,255,255,0.07);
+  padding-top:1.5rem;
+  font-size:0.75rem;
+  color:rgba(240,237,230,0.3);
+}
+
+/* ===== RESPONSIVE ===== */
+
+/* Tablet: 1024px */
+@media(max-width:1024px){
+  .featured-grid{grid-template-columns:repeat(2,1fr)}
+  .testi-grid{grid-template-columns:repeat(2,1fr)}
+  .testi-grid .testi-card:last-child{grid-column:span 2}
+  .dest-masonry{grid-template-columns:repeat(2,1fr)}
+  .dest-card:nth-child(1){grid-row:span 1}
+  .dest-card:nth-child(4){grid-column:span 1}
+  .dest-card .img-wrap{height:260px}
+  .dest-card:nth-child(1) .img-wrap{height:260px}
+  .dest-card:nth-child(4) .img-wrap{height:260px}
+  .exp-grid{grid-template-columns:1fr}
+  .exp-card:first-child{grid-row:span 1}
+  .exp-card:first-child .img-wrap{height:380px}
+  .about-grid{grid-template-columns:1fr;gap:2rem}
+  .about-img{height:350px}
+  .team-grid{grid-template-columns:repeat(2,1fr)}
+  .contact-grid{grid-template-columns:1fr;gap:2rem}
+  .footer-top{grid-template-columns:1fr 1fr;gap:2rem}
+  .stats-bar{grid-template-columns:repeat(2,1fr)}
+  .stat-bar-item:nth-child(2){border-right:none}
+  .about-stats{grid-template-columns:repeat(3,1fr)}
+  .blog-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+/* Mobile: 768px */
+@media(max-width:768px){
+  nav{padding:0.9rem 1.2rem}
+  .nav-links{display:none}
+  .nav-book{display:none}
+  .hamburger{display:flex}
+  
+  .hero{height:85vh;min-height:450px}
+  .hero-content{padding:2rem 1.2rem}
+  .hero-scroll{display:none}
+  .hero-actions{flex-direction:column;gap:0.8rem}
+  .hero-actions .btn-gold,.hero-actions .btn-ghost{width:100%;text-align:center}
+  
+  .stats-bar{grid-template-columns:repeat(2,1fr)}
+  .stat-bar-item:nth-child(2){border-right:none}
+  .stat-bar-item:nth-child(3){border-right:1px solid var(--border)}
+  .stat-bar-item:nth-child(4){border-right:none}
+  
+  .section{padding:3rem 1.2rem}
+  
+  .featured-grid{grid-template-columns:1fr}
+  .feat-img{height:280px}
+  
+  .testi-grid{grid-template-columns:1fr}
+  .testi-grid .testi-card:last-child{grid-column:span 1}
+  
+  .dest-filters{gap:0.4rem}
+  .filter-btn{padding:0.4rem 0.8rem;font-size:0.7rem}
+  .dest-masonry{grid-template-columns:1fr}
+  .dest-card:nth-child(1){grid-row:span 1}
+  .dest-card:nth-child(4){grid-column:span 1}
+  .dest-card .img-wrap,
+  .dest-card:nth-child(1) .img-wrap,
+  .dest-card:nth-child(4) .img-wrap{height:240px}
+  
+  .pkg-hero{height:260px}
+  .pkg-hero-content h2{font-size:2rem}
+  .pkg-grid{padding:2rem 1.2rem;grid-template-columns:1fr}
+  
+  .exp-grid{grid-template-columns:1fr}
+  .exp-card:first-child{grid-row:span 1}
+  .exp-card .img-wrap,
+  .exp-card:first-child .img-wrap{height:280px}
+  .exp-card:first-child .exp-title{font-size:1.6rem}
+  
+  .about-hero{height:300px}
+  .about-grid{grid-template-columns:1fr;padding:3rem 1.2rem;gap:2rem}
+  .about-img{height:280px}
+  .about-text .btn-gold{width:100%;text-align:center}
+  .about-stats{grid-template-columns:repeat(2,1fr)}
+  .about-stats .stat-box:nth-child(3){grid-column:span 2}
+  .team-grid{grid-template-columns:repeat(2,1fr);padding:0 1.2rem 3rem}
+  .team-img{height:180px}
+  
+  .blog-grid{grid-template-columns:1fr}
+  
+  .contact-grid{
+    padding:3rem 1.2rem;
+    grid-template-columns:1fr;
+    gap:2rem;
+  }
+  .contact-form-box{padding:1.5rem}
+  .form-row-2{grid-template-columns:1fr}
+  
+  footer{padding:2.5rem 1.2rem 1rem}
+  .footer-top{grid-template-columns:1fr;gap:2rem}
+  .footer-bottom{flex-direction:column;text-align:center}
+  
+  .modal-box{padding:1.5rem}
+  .form-row-2{grid-template-columns:1fr}
+}
+
+/* Small Mobile: 480px */
+@media(max-width:480px){
+  .logo{font-size:1.3rem}
+  .stats-bar{grid-template-columns:repeat(2,1fr)}
+  .stat-bar-num{font-size:1.8rem}
+  .sec-title{font-size:1.8rem}
+  .pkg-hero{height:220px}
+  .about-stats{grid-template-columns:repeat(2,1fr)}
+  .about-stats .stat-box:nth-child(3){grid-column:span 1}
+  .stat-num{font-size:2.2rem}
+  .team-grid{grid-template-columns:1fr}
+  .team-img{height:220px}
+}
+</style>
+</head>
+<body>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+  <button class="mobile-close" onclick="closeMobileMenu()">×</button>
+  <a onclick="showPage('home');closeMobileMenu()">Home</a>
+  <a onclick="showPage('destinations');closeMobileMenu()">Destinations</a>
+  <a onclick="showPage('packages');closeMobileMenu()">Packages</a>
+  <a onclick="showPage('experiences');closeMobileMenu()">Experiences</a>
+  <a onclick="showPage('about');closeMobileMenu()">About</a>
+  <a onclick="showPage('blog');closeMobileMenu()">Travel Blog</a>
+  <a onclick="showPage('contact');closeMobileMenu()">Contact</a>
+  <button class="mobile-book" onclick="openBooking();closeMobileMenu()">Book Now</button>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo" onclick="showPage('home')">Voyage</div>
+  <ul class="nav-links">
+    <li><a onclick="showPage('destinations')" id="nav-destinations">Destinations</a></li>
+    <li><a onclick="showPage('packages')" id="nav-packages">Packages</a></li>
+    <li><a onclick="showPage('experiences')" id="nav-experiences">Experiences</a></li>
+    <li><a onclick="showPage('about')" id="nav-about">About</a></li>
+    <li><a onclick="showPage('blog')" id="nav-blog">Travel Blog</a></li>
+    <li><a onclick="showPage('contact')" id="nav-contact">Contact</a></li>
+  </ul>
+  <button class="nav-book" onclick="openBooking()">Book Now</button>
+  <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ===== HOME PAGE ===== -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1400&q=80" alt="Scenic mountain landscape at sunset">
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Curated Luxury Travel Since 1998</div>
+      <h1 class="hero-title">Journey Beyond<br>the <em>Ordinary</em></h1>
+      <p class="hero-sub">We craft bespoke travel experiences that transcend the expected — intimate villas, hidden temples, and sunsets that stay with you forever.</p>
+      <div class="hero-actions">
+        <button class="btn-gold" onclick="showPage('destinations')">Explore Destinations</button>
+        <button class="btn-ghost" onclick="showPage('packages')">View Packages</button>
+      </div>
+    </div>
+    <div class="hero-scroll"><div class="scroll-line"></div>Scroll</div>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat-bar-item"><span class="stat-bar-num">127</span><span class="stat-bar-label">Countries</span></div>
+    <div class="stat-bar-item"><span class="stat-bar-num">48k+</span><span class="stat-bar-label">Happy Travelers</span></div>
+    <div class="stat-bar-item"><span class="stat-bar-num">25+</span><span class="stat-bar-label">Years</span></div>
+    <div class="stat-bar-item"><span class="stat-bar-num">4.9</span><span class="stat-bar-label">Star Rating</span></div>
+  </div>
+
+  <div class="section" style="background:#0e0e0e">
+    <div class="sec-label">Where to Next</div>
+    <div class="sec-title">Featured <em>Destinations</em></div>
+    <p class="sec-sub">Hand-picked escapes across the globe, each chosen for its extraordinary character.</p>
+    <div class="featured-grid">
+      <div class="feat-card" onclick="showPage('destinations')">
+        <div class="feat-img"><img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&q=80" alt="Bali"></div>
+        <div class="feat-overlay">
+          <div class="feat-region">Asia</div>
+          <div class="feat-name">Bali, Indonesia</div>
+          <div class="feat-from">From $1,299 per person</div>
+        </div>
+      </div>
+      <div class="feat-card" onclick="showPage('destinations')">
+        <div class="feat-img"><img src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=600&q=80" alt="Santorini"></div>
+        <div class="feat-overlay">
+          <div class="feat-region">Europe</div>
+          <div class="feat-name">Santorini, Greece</div>
+          <div class="feat-from">From $1,899 per person</div>
+        </div>
+      </div>
+      <div class="feat-card" onclick="showPage('destinations')">
+        <div class="feat-img"><img src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=600&q=80" alt="Kyoto"></div>
+        <div class="feat-overlay">
+          <div class="feat-region">Asia</div>
+          <div class="feat-name">Kyoto, Japan</div>
+          <div class="feat-from">From $2,199 per person</div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:2.5rem">
+      <button class="btn-ghost" onclick="showPage('destinations')">View All Destinations</button>
+    </div>
+  </div>
+
+  <div style="background:#111;padding:5rem 2rem">
+    <div class="sec-label">Traveler Stories</div>
+    <div class="sec-title">What Our <em>Guests</em> Say</div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Our Maldives honeymoon was flawless — every detail was perfect. The overwater villa was paradise itself."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:#e8c97e;color:#0e0e0e">SR</div>
+          <div><div class="testi-name">Sophia R.</div><div class="testi-trip">Maldives, 2025</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"The Japan itinerary was unlike anything I imagined — private tea ceremonies, hidden temples, Michelin dining."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:#5a8a7a;color:#fff">MK</div>
+          <div><div class="testi-name">Marcus K.</div><div class="testi-trip">Kyoto, 2025</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Five trips with Voyage and counting. Their concierge service is unmatched — they think of absolutely everything."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:#4a6a9a;color:#fff">AL</div>
+          <div><div class="testi-name">Amira L.</div><div class="testi-trip">Santorini, 2024</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== DESTINATIONS PAGE ===== -->
+<div class="page" id="page-destinations">
+  <div class="section" style="padding-top:3rem">
+    <div class="sec-label">Our Collection</div>
+    <div class="sec-title">Explore <em>Destinations</em></div>
+    <p class="sec-sub">From tropical escapes to ancient cultural heartlands — discover where your next story begins.</p>
+    <div class="dest-filters">
+      <button class="filter-btn active" onclick="filterDest(this,'all')">All</button>
+      <button class="filter-btn" onclick="filterDest(this,'asia')">Asia</button>
+      <button class="filter-btn" onclick="filterDest(this,'europe')">Europe</button>
+      <button class="filter-btn" onclick="filterDest(this,'oceanic')">Oceanic</button>
+      <button class="filter-btn" onclick="filterDest(this,'americas')">Americas</button>
+    </div>
+    <div class="dest-masonry" id="dest-grid">
+      <div class="dest-card" data-region="asia" onclick="openBooking('Bali, Indonesia')">
+        <div class="img-wrap"><img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=700&q=80" alt="Bali"></div>
+        <div class="dest-from">From $1,299</div>
+        <div class="dest-info"><div class="dest-region">Asia</div><div class="dest-name">Bali, Indonesia</div><div class="dest-nights">7 – 14 nights</div></div>
+      </div>
+      <div class="dest-card" data-region="europe" onclick="openBooking('Santorini, Greece')">
+        <div class="img-wrap"><img src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=600&q=80" alt="Santorini"></div>
+        <div class="dest-from">From $1,899</div>
+        <div class="dest-info"><div class="dest-region">Europe</div><div class="dest-name">Santorini, Greece</div><div class="dest-nights">5 – 10 nights</div></div>
+      </div>
+      <div class="dest-card" data-region="asia" onclick="openBooking('Kyoto, Japan')">
+        <div class="img-wrap"><img src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=600&q=80" alt="Kyoto"></div>
+        <div class="dest-from">From $2,199</div>
+        <div class="dest-info"><div class="dest-region">Asia</div><div class="dest-name">Kyoto, Japan</div><div class="dest-nights">8 – 14 nights</div></div>
+      </div>
+      <div class="dest-card" data-region="oceanic" onclick="openBooking('Maldives')">
+        <div class="img-wrap"><img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=800&q=80" alt="Maldives"></div>
+        <div class="dest-from">From $3,499</div>
+        <div class="dest-info"><div class="dest-region">Oceanic</div><div class="dest-name">Maldives</div><div class="dest-nights">6 – 12 nights</div></div>
+      </div>
+      <div class="dest-card" data-region="americas" onclick="openBooking('Patagonia')">
+        <div class="img-wrap"><img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=600&q=80" alt="Patagonia"></div>
+        <div class="dest-from">From $2,899</div>
+        <div class="dest-info"><div class="dest-region">Americas</div><div class="dest-name">Patagonia</div><div class="dest-nights">10 – 18 nights</div></div>
+      </div>
+      <div class="dest-card" data-region="europe" onclick="openBooking('Amalfi Coast')">
+        <div class="img-wrap"><img src="https://images.unsplash.com/photo-1533587851505-d119e13fa0d7?w=600&q=80" alt="Amalfi"></div>
+        <div class="dest-from">From $1,799</div>
+        <div class="dest-info"><div class="dest-region">Europe</div><div class="dest-name">Amalfi Coast, Italy</div><div class="dest-nights">5 – 10 nights</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PACKAGES PAGE ===== -->
+<div class="page" id="page-packages">
+  <div class="pkg-hero">
+    <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=1400&q=80" alt="Luxury hotel">
+    <div class="pkg-hero-overlay"></div>
+    <div class="pkg-hero-content">
+      <h2>Our <em style="font-style:italic;color:#e8c97e">Packages</em></h2>
+      <p>Thoughtfully curated for every kind of luxury traveler</p>
+    </div>
+  </div>
+  <div class="pkg-grid">
+    <div class="pkg-card">
+      <div class="pkg-img"><img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=600&q=80" alt="Hotel room"></div>
+      <div class="pkg-body">
+        <div class="pkg-title">Essentials Escape</div>
+        <div class="pkg-dest">All Destinations</div>
+        <ul class="pkg-features">
+          <li><span class="check">✦</span>Return flights included</li>
+          <li><span class="check">✦</span>4-star accommodation</li>
+          <li><span class="check">✦</span>Airport transfers</li>
+          <li><span class="check">✦</span>Daily breakfast</li>
+        </ul>
+        <div class="pkg-footer">
+          <div class="pkg-price"><small>Per person from</small>$1,299</div>
+          <button class="btn-sm" onclick="openBooking('Essentials Escape')">Enquire</button>
+        </div>
+      </div>
+    </div>
+    <div class="pkg-card featured">
+      <div class="pkg-img">
+        <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=600&q=80" alt="Overwater bungalow">
+        <div class="pkg-badge">Most Popular</div>
+      </div>
+      <div class="pkg-body">
+        <div class="pkg-title">Premium Collection</div>
+        <div class="pkg-dest">Select Destinations</div>
+        <ul class="pkg-features">
+          <li><span class="check">✦</span>Business class flights</li>
+          <li><span class="check">✦</span>5-star hotel or villa</li>
+          <li><span class="check">✦</span>Private transfers & guide</li>
+          <li><span class="check">✦</span>Curated dining experiences</li>
+          <li><span class="check">✦</span>24/7 concierge support</li>
+        </ul>
+        <div class="pkg-footer">
+          <div class="pkg-price"><small>Per person from</small>$2,899</div>
+          <button class="btn-sm" onclick="openBooking('Premium Collection')">Enquire</button>
+        </div>
+      </div>
+    </div>
+    <div class="pkg-card">
+      <div class="pkg-img"><img src="https://images.unsplash.com/photo-1540541338537-1220059169af?w=600&q=80" alt="Private villa"></div>
+      <div class="pkg-body">
+        <div class="pkg-title">Bespoke Journey</div>
+        <div class="pkg-dest">Worldwide</div>
+        <ul class="pkg-features">
+          <li><span class="check">✦</span>First class or private jet</li>
+          <li><span class="check">✦</span>Private villa or resort</li>
+          <li><span class="check">✦</span>Dedicated travel concierge</li>
+          <li><span class="check">✦</span>Fully custom itinerary</li>
+          <li><span class="check">✦</span>Exclusive experiences & access</li>
+        </ul>
+        <div class="pkg-footer">
+          <div class="pkg-price"><small>Per person from</small>$7,500</div>
+          <button class="btn-sm" onclick="openBooking('Bespoke Journey')">Enquire</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== EXPERIENCES PAGE ===== -->
+<div class="page" id="page-experiences">
+  <div class="section" style="padding-top:3rem">
+    <div class="sec-label">Beyond the Ordinary</div>
+    <div class="sec-title">Curated <em>Experiences</em></div>
+    <p class="sec-sub">Exclusive moments crafted for the curious, the adventurous, and those who seek the exceptional.</p>
+    <div class="exp-grid">
+      <div class="exp-card" onclick="openBooking('Cultural Immersions')">
+        <div class="img-wrap"><img src="https://images.unsplash.com/photo-1466442929976-97f336a657be?w=700&q=80" alt="Culture"></div>
+        <div class="exp-overlay"></div>
+        <div class="exp-content">
+          <div class="exp-icon">🏛</div>
+          <div class="exp-title">Cultural Immersions</div>
+          <div class="exp-desc">Private access to ancient temples, local artisan workshops, and ceremonial rituals rarely seen by visitors.</div>
+        </div>
+      </div>
+      <div class="exp-card" onclick="openBooking('Gastronomic Journeys')">
+        <div class="img-wrap"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=700&q=80" alt="Dining"></div>
+        <div class="exp-overlay"></div>
+        <div class="exp-content">
+          <div class="exp-icon">🍽</div>
+          <div class="exp-title">Gastronomic Journeys</div>
+          <div class="exp-desc">Private chef dinners, Michelin-starred tastings, and exclusive wine cellar tours in storied estates.</div>
+        </div>
+      </div>
+      <div class="exp-card" onclick="openBooking('Wilderness Adventures')">
+        <div class="img-wrap"><img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=700&q=80" alt="Adventure"></div>
+        <div class="exp-overlay"></div>
+        <div class="exp-content">
+          <div class="exp-icon">🏔</div>
+          <div class="exp-title">Wilderness Adventures</div>
+          <div class="exp-desc">Private safaris, glacier treks, and off-grid expeditions led by world-class guides.</div>
+        </div>
+      </div>
+      <div class="exp-card" onclick="openBooking('Wellness Retreats')">
+        <div class="img-wrap"><img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=700&q=80" alt="Wellness"></div>
+        <div class="exp-overlay"></div>
+        <div class="exp-content">
+          <div class="exp-icon">✦</div>
+          <div class="exp-title">Wellness Retreats</div>
+          <div class="exp-desc">Restorative escapes combining world-class spas, mindfulness practices, and healing natural environments.</div>
+        </div>
+      </div>
+      <div class="exp-card" onclick="openBooking('Private Yachting')">
+        <div class="img-wrap"><img src="https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?w=700&q=80" alt="Yacht"></div>
+        <div class="exp-overlay"></div>
+        <div class="exp-content">
+          <div class="exp-icon">⚓</div>
+          <div class="exp-title">Private Yachting</div>
+          <div class="exp-desc">Charter exclusive vessels through the Greek islands, Amalfi Coast, or the Caribbean at your own pace.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ABOUT PAGE ===== -->
+<div class="page" id="page-about">
+  <div class="about-hero">
+    <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1400&q=80" alt="Travel map">
+    <div class="about-hero-overlay"><h2>Our <em>Story</em></h2></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-img"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=700&q=80" alt="Team"></div>
+    <div class="about-text">
+      <div class="sec-label">Who We Are</div>
+      <div class="sec-title">Crafting Dreams <em>Since 1998</em></div>
+      <p style="margin-top:1.5rem">Voyage was born from a single belief: that travel, done well, changes lives. For over 25 years we've been curating extraordinary journeys for travelers who refuse the ordinary.</p>
+      <p>Our team of 40+ destination specialists have lived, studied, and traveled extensively in their regions of expertise. We don't just book hotels — we unlock hidden doors, arrange private audiences, and create moments that last lifetimes.</p>
+      <p>Every itinerary is hand-crafted. Every hotel personally inspected. Every experience vetted by someone who's been there themselves.</p>
+      <button class="btn-gold" style="margin-top:1rem" onclick="showPage('contact')">Get In Touch</button>
+    </div>
+  </div>
+  <div class="about-stats">
+    <div class="stat-box"><span class="stat-num">127</span><span class="stat-label">Countries</span></div>
+    <div class="stat-box"><span class="stat-num">48k</span><span class="stat-label">Travelers Served</span></div>
+    <div class="stat-box"><span class="stat-num">25+</span><span class="stat-label">Years Experience</span></div>
+    <div class="stat-box"><span class="stat-num">40+</span><span class="stat-label">Specialists</span></div>
+    <div class="stat-box"><span class="stat-num">4.9</span><span class="stat-label">Avg Rating</span></div>
+    <div class="stat-box"><span class="stat-num">98%</span><span class="stat-label">Return Clients</span></div>
+  </div>
+  <div style="padding:4rem 2rem 2rem">
+    <div class="sec-label">The Team</div>
+    <div class="sec-title">Meet Our <em>Specialists</em></div>
+  </div>
+  <div class="team-grid">
+    <div class="team-card">
+      <div class="team-img"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&q=80" alt="Isabelle Chen"></div>
+      <div class="team-name">Isabelle Chen</div>
+      <div class="team-role">Asia Pacific Specialist</div>
+    </div>
+    <div class="team-card">
+      <div class="team-img"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80" alt="Marco Rossi"></div>
+      <div class="team-name">Marco Rossi</div>
+      <div class="team-role">Europe Specialist</div>
+    </div>
+    <div class="team-card">
+      <div class="team-img"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80" alt="Amara Diallo"></div>
+      <div class="team-name">Amara Diallo</div>
+      <div class="team-role">Africa & Middle East</div>
+    </div>
+    <div class="team-card">
+      <div class="team-img"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&q=80" alt="James Hartley"></div>
+      <div class="team-name">James Hartley</div>
+      <div class="team-role">Americas Specialist</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== BLOG PAGE ===== -->
+<div class="page" id="page-blog">
+  <div class="pkg-hero">
+    <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1400&q=80" alt="Travel blog">
+    <div class="pkg-hero-overlay"></div>
+    <div class="pkg-hero-content">
+      <h2>Travel <em style="color:#e8c97e;font-style:italic">Blog</em></h2>
+      <p>Stories, tips, and inspiration from our specialists</p>
+    </div>
+  </div>
+  <div style="padding:3rem 2rem">
+    <div class="blog-grid">
+      <div class="blog-card" onclick="openBooking()">
+        <div class="blog-img"><img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&q=80" alt="Bali"></div>
+        <div class="blog-body">
+          <div class="blog-cat">Asia · 5 min read</div>
+          <div class="blog-title">10 Hidden Gems in Bali You Won't Find on Google</div>
+          <div class="blog-desc">Beyond the tourist trail — temples, warung restaurants, and rice terraces the crowds miss.</div>
+        </div>
+      </div>
+      <div class="blog-card" onclick="openBooking()">
+        <div class="blog-img"><img src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=600&q=80" alt="Santorini"></div>
+        <div class="blog-body">
+          <div class="blog-cat">Europe · 7 min read</div>
+          <div class="blog-title">Why Santorini Is Worth It (If You Do It Right)</div>
+          <div class="blog-desc">Know where to stay, when to go, and which caldera views are actually private.</div>
+        </div>
+      </div>
+      <div class="blog-card" onclick="openBooking()">
+        <div class="blog-img"><img src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=600&q=80" alt="Kyoto"></div>
+        <div class="blog-body">
+          <div class="blog-cat">Asia · 6 min read</div>
+          <div class="blog-title">A Private Tea Ceremony in Kyoto: What to Expect</div>
+          <div class="blog-desc">The ritual, etiquette, and how we arrange exclusive access for Voyage clients.</div>
+        </div>
+      </div>
+      <div class="blog-card" onclick="openBooking()">
+        <div class="blog-img"><img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=800&q=80" alt="Maldives"></div>
+        <div class="blog-body">
+          <div class="blog-cat">Oceanic · 4 min read</div>
+          <div class="blog-title">Overwater Villa vs Beach Villa: Which Is Right for You?</div>
+          <div class="blog-desc">Pros, cons, and price differences of the Maldives' two iconic accommodation styles.</div>
+        </div>
+      </div>
+      <div class="blog-card" onclick="openBooking()">
+        <div class="blog-img"><img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=600&q=80" alt="Patagonia"></div>
+        <div class="blog-body">
+          <div class="blog-cat">Americas · 8 min read</div>
+          <div class="blog-title">Patagonia: The Ultimate Packing Guide for Extreme Weather</div>
+          <div class="blog-desc">Four seasons in one day — exactly what to bring (and leave at home).</div>
+        </div>
+      </div>
+      <div class="blog-card" onclick="openBooking()">
+        <div class="blog-img"><img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=700&q=80" alt="Adventure"></div>
+        <div class="blog-body">
+          <div class="blog-cat">Adventure · 5 min read</div>
+          <div class="blog-title">Why More Travelers Are Choosing Slow Travel in 2026</div>
+          <div class="blog-desc">Longer stays, deeper connections, and less airport chaos — slow travel is reshaping luxury itineraries.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CONTACT PAGE ===== -->
+<div class="page" id="page-contact">
+  <div class="pkg-hero">
+    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1400&q=80" alt="Team at work">
+    <div class="pkg-hero-overlay"></div>
+    <div class="pkg-hero-content">
+      <h2>Get In <em style="color:#e8c97e;font-style:italic">Touch</em></h2>
+      <p>Your journey starts with a conversation</p>
+    </div>
+  </div>
+  <div class="contact-grid">
+    <div>
+      <div class="sec-label">Contact Us</div>
+      <div class="sec-title" style="margin-bottom:1.5rem">We'd Love to <em style="font-style:italic;color:rgba(240,237,230,0.6)">Hear From You</em></div>
+      <p style="font-size:0.9rem;color:rgba(240,237,230,0.6);line-height:1.8;font-weight:300;margin-bottom:2rem">Whether you have a destination in mind or simply want to explore the possibilities, our specialists are here to help craft your perfect journey.</p>
+
+      <div class="contact-info-item">
+        <div class="contact-icon">✉</div>
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-value">hello@voyage.travel<br>support@voyage.travel</div>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-icon">☎</div>
+        <div>
+          <div class="contact-label">Phone</div>
+          <div class="contact-value">+1 (800) 555-0198<br>+1 (212) 555-0199</div>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-label">Address</div>
+          <div class="contact-value">42 Madison Avenue, Suite 1200<br>New York, NY 10001, USA</div>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-icon">⊙</div>
+        <div>
+          <div class="contact-label">Office Hours</div>
+          <div class="contact-value">Mon–Fri: 9am – 6pm EST<br>Sat: 10am – 3pm EST</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form-box">
+      <div class="contact-form-title">Send a Message</div>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input type="text" class="form-input" id="cf-name" placeholder="Your name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-input" id="cf-email" placeholder="you@email.com">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Destination Interest</label>
+        <input type="text" class="form-input" id="cf-dest" placeholder="E.g. Bali, Kyoto, Maldives…">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Message</label>
+        <textarea class="form-textarea" id="cf-msg" placeholder="Tell us about your dream trip…"></textarea>
+      </div>
+      <button class="btn-gold" style="width:100%;padding:0.85rem" onclick="submitContact()">Send Message</button>
+      <div class="form-success" id="cf-success">✓ Thank you! We'll be in touch within 24 hours.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== BOOKING MODAL ===== -->
+<div class="modal-overlay" id="booking-modal" onclick="handleModalClick(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeBooking()">×</button>
+    <div class="modal-label">Start Your Journey</div>
+    <div class="modal-title">Book a Consultation</div>
+    <div class="form-row-2">
+      <div class="form-group">
+        <label class="form-label">Full Name</label>
+        <input type="text" class="form-input" id="bk-name" placeholder="Your name">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input type="email" class="form-input" id="bk-email" placeholder="you@email.com">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Interested In</label>
+      <input type="text" class="form-input" id="bk-interest" placeholder="Destination or package">
+    </div>
+    <div class="form-row-2">
+      <div class="form-group">
+        <label class="form-label">Travel Dates (approx.)</label>
+        <input type="text" class="form-input" id="bk-dates" placeholder="E.g. March 2026">
+      </div>
+      <div class="form-group">
+        <label class="form-label">No. of Travelers</label>
+        <select class="form-select" id="bk-travelers">
+          <option>1</option><option selected>2</option>
+          <option>3–5</option><option>6–10</option><option>10+</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn-gold" style="width:100%;padding:0.9rem;margin-top:0.5rem" onclick="submitBooking()">Request Consultation</button>
+    <div class="form-success" id="bk-success">✓ Request received! A specialist will contact you within 24 hours.</div>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo" style="cursor:pointer" onclick="showPage('home')">Voyage</div>
+      <p>Crafting extraordinary travel experiences for discerning adventurers since 1998. Your journey begins with a single conversation.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Destinations</div>
+      <ul class="footer-links">
+        <li><a onclick="showPage('destinations')">Asia Pacific</a></li>
+        <li><a onclick="showPage('destinations')">Europe</a></li>
+        <li><a onclick="showPage('destinations')">The Americas</a></li>
+        <li><a onclick="showPage('destinations')">Africa & Middle East</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Travel</div>
+      <ul class="footer-links">
+        <li><a onclick="showPage('packages')">Our Packages</a></li>
+        <li><a onclick="showPage('experiences')">Experiences</a></li>
+        <li><a onclick="openBooking('Honeymoon')">Honeymoons</a></li>
+        <li><a onclick="openBooking('Group Travel')">Group Travel</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Company</div>
+      <ul class="footer-links">
+        <li><a onclick="showPage('about')">About Us</a></li>
+        <li><a onclick="showPage('blog')">Travel Blog</a></li>
+        <li><a onclick="showPage('contact')">Contact</a></li>
+        <li><a onclick="openBooking('Careers')">Careers</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Voyage Travel Agency. All rights reserved.</span>
+    <span>hello@voyage.travel · +1 (800) 555-0198</span>
+  </div>
+</footer>
+
+<script>
+// PAGE NAVIGATION
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  var pg = document.getElementById('page-' + name);
+  if (pg) pg.classList.add('active');
+  var nav = document.getElementById('nav-' + name);
+  if (nav) nav.classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+// DESTINATION FILTER
+function filterDest(btn, region) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.dest-card').forEach(card => {
+    card.style.display = (region === 'all' || card.dataset.region === region) ? '' : 'none';
+  });
+}
+
+// MOBILE MENU
+function toggleMobileMenu() {
+  var menu = document.getElementById('mobile-menu');
+  var ham = document.getElementById('hamburger');
+  menu.classList.toggle('open');
+  ham.classList.toggle('open');
+  document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+}
+function closeMobileMenu() {
+  document.getElementById('mobile-menu').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// BOOKING MODAL
+function openBooking(interest) {
+  var modal = document.getElementById('booking-modal');
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  if (interest) document.getElementById('bk-interest').value = interest;
+  document.getElementById('bk-success').style.display = 'none';
+}
+function closeBooking() {
+  document.getElementById('booking-modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function handleModalClick(e) {
+  if (e.target === document.getElementById('booking-modal')) closeBooking();
+}
+function submitBooking() {
+  var name = document.getElementById('bk-name').value.trim();
+  var email = document.getElementById('bk-email').value.trim();
+  if (!name || !email) { alert('Please enter your name and email to continue.'); return; }
+  document.getElementById('bk-success').style.display = 'block';
+  setTimeout(closeBooking, 2500);
+}
+
+// CONTACT FORM
+function submitContact() {
+  var name = document.getElementById('cf-name').value.trim();
+  var email = document.getElementById('cf-email').value.trim();
+  if (!name || !email) { alert('Please enter your name and email to continue.'); return; }
+  document.getElementById('cf-success').style.display = 'block';
+  document.getElementById('cf-name').value = '';
+  document.getElementById('cf-email').value = '';
+  document.getElementById('cf-dest').value = '';
+  document.getElementById('cf-msg').value = '';
+}
+</script>
+</body>
+</html>
